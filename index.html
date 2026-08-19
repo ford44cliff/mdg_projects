@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Financial Ratio Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div class="container">
+    <!-- Header: title + reset button (spans both columns) -->
+    <div class="header">
+      <h1>Verolian.Inc <img src="assets/spade.png" class="imgSpade"></h1>
+      <h1>Financial Ratio Calculator</h1>
+      <button id="resetBtn" class="resetBtn" title="Clear all saved values">Reset all saved values</button>
+    </div>
+
+    <!-- Derived values panel (full width) -->
+    <div id="derivedPanel" class="card derived">
+      <h2>Derived Values (global)</h2>
+      <label>Share Price</label>
+      <input type="number" id="derivedSharePrice" step="any" />
+      <label>Shares Outstanding</label>
+      <input type="number" id="derivedSharesOutstanding" step="any" />
+      <label>Computed Market Cap</label>
+      <input type="text" id="derivedMarketCap" readonly />
+      <small style="display:block;margin-top:8px;color:#666;">
+        Enter Share Price and Shares Outstanding to auto-compute Market Cap. This computed Market Cap will be used by any card that requests Market Cap but has that field left empty.
+      </small>
+    </div>
+
+    <div class="card">
+      <h2>Liquidity Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="current">Current Ratio</option>
+        <option value="quick">Quick Ratio</option>
+        <option value="cr">Cash Ratio</option>
+        <option value="wc">Working Capital</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Profitability Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="grm">Gross Profit Margin</option>
+        <option value="opm">Operating Profit Margin</option>
+        <option value="npm">Net Profit Margin</option>
+        <option value="roa">Return on Assets</option>
+        <option value="roe">Return on Equity</option>
+        <option value="roce">Return on Capital Employed</option>
+        <option value="roi">Return on Investment</option>
+        <option value="eps">Earnings Per Share</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Efficiency Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="at">Asset Turnover</option>
+        <option value="it">Inventory Turnover</option>
+        <option value="idays">Inventory Days</option>
+        <option value="rt">Receivables Turnover</option>
+        <option value="rd">Receivable Days</option>
+        <option value="pt">Payable Turnover</option>
+        <option value="pd">Payable Days</option>
+        <option value="fat">Fixed Asset Turnover</option>
+        <option value="wct">Working Capital Turnover</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Solvency Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="dr">Debt Ratio</option>
+        <option value="doe">Debt To Equity</option>
+        <option value="er">Equity Ratio</option>
+        <option value="ic">Interest Coverage</option>
+        <option value="dsc">Debt Service Coverage</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Market Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="pe">Price Earnings Ratio</option>
+        <option value="bvps">Book Value Per Share</option>
+        <option value="ptb">Price To Book</option>
+        <option value="dy">Dividend Yield</option>
+        <option value="dp">Dividend Payout</option>
+        <option value="mc">Market Capitalization</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Cash Flow Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="ocf">Operating Cash Flow Ratio</option>
+        <option value="cfm">Cash Flow Margin</option>
+        <option value="fcf">Free Cash Flow</option>
+        <option value="croa">Cash Return on Assets</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+
+    <div class="card">
+      <h2>Valuation Ratios</h2>
+      <select class="ratioType">
+        <option value="" disabled selected>Select--</option>
+        <option value="ev">Enterprise Value</option>
+        <option value="evte">EV to EBITDA</option>
+        <option value="pts">Price To Sales</option>
+        <option value="ptc">Price To Cash Flow</option>
+      </select>
+      <div class="inputsContainer"></div>
+      <button class="calculateBtn">Calculate</button>
+      <h2 class="result"></h2>
+    </div>
+  </div>
+
+  <script src="financialRatios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
